@@ -1,0 +1,91 @@
+<!doctype html><html lang="en">
+<meta charset=utf-8>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByDate • Goal simulator</title>
+<style>
+*{box-sizing:border-box}
+
+body{margin:0;background:#e9f2ee;color:#112e37;font:16px/1.45 Arial,sans-serif;--green:#006853;--navy:#112e37;--grey:#4e626c;--light:#e2f7ed}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input[type=range]{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6757db;outline-offset:2px}
+
+body{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:5vh 16px}
+aside{width:310px;padding:34px 39px 24px 0;position:sticky;top:5vh}
+main{width:min(100%,478px);min-height:760px;background:white;border-radius:26px;box-shadow:0 15px 75px #16353617;overflow:hidden}
+header,.row,.bar,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:15px 22px;border-bottom:1px solid #e0e8e7}
+.logo{font-weight:800;letter-spacing:-1px;font-size:23px;color:var(--green)}
+.logo:before{content:'◒';display:inline-block;transform:rotate(-35deg);font-size:24px;margin-right:6px}
+article{padding:19px 22px 14px}
+h1,h2,h3,p{margin:0 0 13px}
+h1{font-size:30px;line-height:1.12;letter-spacing:-1px}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.4px}
+h3{font-size:17px}
+p{color:var(--grey)}
+small,.sm,footer{font-size:14px;color:var(--grey)}
+footer{padding:4px 22px 18px;line-height:1.35;font-size:12px}
+b{font-weight:700}
+.k{font-size:13px;color:var(--green);font-weight:700;letter-spacing:1.7px;text-transform:uppercase;margin:0 0 9px}
+button{background:var(--green);font-weight:600;border:1px solid transparent;border-radius:12px;min-height:46px;padding:10px 14px;color:white;width:100%;margin:5px 0}
+button:hover{filter:brightness(.92)}
+button.alt{background:white;border-color:#afc9c1;color:#005a4b}
+button.link{background:none;color:var(--green);width:auto;margin:0;padding:3px;min-height:30px;font-size:14px}
+nav{padding:0 20px}
+nav button.link{padding:10px 0;border-bottom:3px solid transparent;border-radius:0}
+nav button.active{border-color:var(--green)}
+input,select,textarea{background:white;border:1px solid #b6c9c5;border-radius:10px;padding:11px;width:100%;display:block;margin-top:5px}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,#176455 50%) calc(100% - 19px) 52%/6px 6px no-repeat,linear-gradient(135deg,#176455 50%,transparent 50%) calc(100% - 13px) 52%/6px 6px no-repeat;padding-right:33px}
+textarea{resize:vertical}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:13px}
+label input,label select{font-size:16px;font-weight:400}
+input[type=range]{padding:0;accent-color:#00765e;min-height:25px}
+.row{padding:9px 0;border-bottom:1px solid #e1eae7}
+.row b{text-align:right}
+.row span{color:var(--grey)}
+.row:last-child{border:0}
+.block{padding:15px;border:1px solid #d7e5e1;border-radius:16px;margin:12px 0}
+.tint{background:var(--light);border:0;color:#064e42}
+.warn{color:#833900;background:#fff3df;border:0}
+.big{font-size:34px;font-weight:bold;letter-spacing:-1px;line-height:1.25}
+aside h1{font-size:37px;margin:22px 0 14px}
+.hero{width:100%;aspect-ratio:1.76;object-position:50% 54%;object-fit:cover;border-radius:17px;margin:0 0 18px}
+.bar{height:11px;background:#dfe8e7;border-radius:20px;overflow:hidden;margin:12px 0;gap:0}
+.bar i{height:100%;background:#087760}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo>*{min-width:0}
+.plot svg{width:100%;display:block}
+.plot{margin-top:12px}
+.danger{color:#933d1c}
+.ink{color:var(--green)}
+.tiny{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.legend{display:flex;justify-content:space-between;font-size:14px}
+.muted{color:#546766}
+details{margin:12px 0;color:#425862;font-size:14px}
+summary{cursor:pointer;font-weight:bold}
+aside p{font-size:16px}
+aside .block{border-color:#bad1c9}
+button:disabled{background:#b9c6c9;color:#223;cursor:default}
+button.option{display:flex;justify-content:space-between;text-align:left;align-items:center;gap:8px;color:var(--navy);background:#f0f6f4}
+button.option small{white-space:nowrap}
+#toast:empty{display:none}
+#toast{padding:12px 22px;color:#823300;background:#fff3df}
+a{color:var(--green)}
+
+@media(max-width:780px){body{padding:0;background:white}
+aside{display:none}
+main{border-radius:0;box-shadow:none;min-height:0}
+article{padding-top:14px}
+}
+@media(max-width:370px){article,header{padding-left:15px;padding-right:15px}
+h1{font-size:26px}
+.row{font-size:15px}
+}
+
+</style>
+<aside><div class=k>PMx 2027 / Independent concept</div><h1>Can the bike wait until payday?</h1><p>Try a goal with a fixed date. See how a price change or a missed salary affects the money you’ll need.</p><div class=block><b>Try Aarav’s case</b><p style="margin:8px 0 0">Open “What if”, choose the price rise, then review the decision. Try rejecting it, too.</p></div><p class=sm>ByDate is a proposed Groww feature. The demo has no affiliation with Groww. It stores no entries after refresh.</p></aside>
+<main><header><span class=logo>ByDate</span><span class=sm>Simulation</span><button class=link onclick="resetPlan()">Reset</button></header><nav></nav><div role=alert id=toast></div><article tabindex="-1"></article><footer>Independent PMx demo. Hypothetical figures only. No orders, guarantees or investment advice. Language examples use local rules.</footer></main>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</html>
